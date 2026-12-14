@@ -14,7 +14,7 @@
 </style>
 </head>
 <body>
-  <div id="phone"><iframe id="app" src="index.html?v=8"></iframe></div>
+  <div id="phone"><iframe id="app" src="index.html?v=9"></iframe></div>
   <script>
     // 앱 안쪽 스크롤바를 감춰 스토어 스크린샷에 브라우저 흔적이 남지 않게 한다.
     const f = document.getElementById('app');
@@ -23,7 +23,7 @@
         const d = f.contentDocument;
         if (!d) return;
         const s = d.createElement('style');
-        s.textContent = '::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}html{scrollbar-width:none!important}.sec-h .hint{display:none!important}';
+        s.textContent = '::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}html{scrollbar-width:none!important}.sec-h .hint{display:none!important}html,body{overflow-x:hidden!important}';
         d.head.appendChild(s);
       } catch (e) {}
       try {
@@ -36,6 +36,7 @@
         if (edit && f.contentWindow) f.contentWindow.openEditor(edit);
         const sc = q.get('scroll');
         if (sc && f.contentWindow) f.contentWindow.scrollTo(0, parseInt(sc, 10));
+        try { const dd=f.contentDocument; if(dd){ dd.documentElement.scrollLeft=0; dd.body.scrollLeft=0; } } catch(e){}
       } catch (e) {}
 
     });
