@@ -6,11 +6,13 @@
 <title>SnapQuote Pro — phone frame</title>
 <style>
   html,body{margin:0;padding:0;background:#101318;}
-  #phone{width:390px;height:844px;overflow:hidden;background:#0b0d10;position:relative}
-  iframe{width:390px;height:844px;border:0;display:block}
+  /* 390x693 = 정확히 9:16. scale 2.769 이면 1080x1920 픽셀로 렌더된다. */
+  #phone{width:390px;height:693px;overflow:hidden;background:#0b0d10;
+         transform:scale(2.7692307692);transform-origin:top left}
+  iframe{width:390px;height:693px;border:0;display:block;background:#0b0d10}
 </style>
 </head>
 <body>
-  <div id="phone"><iframe id="app" src="index.html"></iframe></div>
+  <div id="phone"><iframe id="app" src="index.html?v=2"></iframe></div>
 </body>
 </html>
